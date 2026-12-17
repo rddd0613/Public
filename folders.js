@@ -164,8 +164,8 @@
       if (seen.indexOf(kind) < 0) { seen.push(kind); list.push(c); }
     });
     if (!list.length) { var f = doc.querySelector('img'); if (f) list.push(f.parentElement); }
-    var cap = (innerWidth < 700 ? 190 : 250) / list.length;
-    list.forEach(function (show, j) { addShow(n, b, show, list.length > 1 ? (j ? 66 : 74) : 94, cap); });
+    var cap = innerWidth < 700 ? 190 : 250;
+    list.forEach(function (show) { addShow(n, b, show, 94, cap); });
   }
 
   function addShow(n, b, show, pct, cap) {
@@ -217,6 +217,17 @@
     }
     box.style.height = Math.ceil(ih * k) + extra + 'px';
     requestAnimationFrame(still);
+    sr.querySelectorAll('img').forEach(function (im) { im.style.cursor = 'zoom-in'; });
+    sr.addEventListener('click', function (e) {
+      var im = e.composedPath().filter(function (t) { return t.tagName === 'IMG'; })[0];
+      if (!im) {
+        var hit = sr.elementFromPoint(e.clientX, e.clientY);
+        im = hit && (hit.tagName === 'IMG' ? hit : hit.querySelector && hit.querySelector('img'));
+      }
+      if (!im || !window.__openImage) return;
+      e.stopPropagation();
+      window.__openImage(im.currentSrc || im.src, im.alt);
+    }, true);
     n._shots.push(box);
     box.onclick = function (e) {
       e.stopPropagation();

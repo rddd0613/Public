@@ -1108,6 +1108,7 @@
     });
     x.focus();
   }
+  window.__openImage = openCert;
   function onClick(e) {
     var t = e.target;
     if (!t.closest) return;
